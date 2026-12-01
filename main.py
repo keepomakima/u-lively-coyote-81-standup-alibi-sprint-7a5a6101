@@ -44,12 +44,20 @@ def validate_entry(text: str) -> int:
     return 0
 
 
+def write_entry(path: str, text: str) -> None:
+    # Write the entry text to path, creating the parent directory first.
+    # Mode, encoding and newline are fixed so the output bytes are stable.
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 def main() -> int:
     if validate_entry(TEXT) != 0:
         return 1
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(ENTRY_PATH, "w", encoding="utf-8", newline="\n") as f:
-        f.write(TEXT)
+    write_entry(ENTRY_PATH, TEXT)
     return 0
 
 
